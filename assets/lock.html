@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lock.css">
+</head>
+<body class="lock">
+<div id="stage">
+  <div class="wall">
+      <svg viewBox="0 0 360 800" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="glowA" cx="0.78" cy="0.24" r="0.5">
+            <stop offset="0" stop-color="#7b5cff" stop-opacity=".32"/>
+            <stop offset="1" stop-color="#7b5cff" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="glowB" cx="0.1" cy="0.92" r="0.55">
+            <stop offset="0" stop-color="#3f6bff" stop-opacity=".18"/>
+            <stop offset="1" stop-color="#3f6bff" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1d1838"/>
+            <stop offset="1" stop-color="#07060d"/>
+          </linearGradient>
+          <linearGradient id="mtnNear" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#110e22"/>
+            <stop offset="1" stop-color="#000"/>
+          </linearGradient>
+          <linearGradient id="ridge" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#b9a6ff" stop-opacity="0"/>
+            <stop offset=".75" stop-color="#c7b8ff" stop-opacity=".7"/>
+            <stop offset="1" stop-color="#b9a6ff" stop-opacity=".2"/>
+          </linearGradient>
+        </defs>
+        <rect width="360" height="800" fill="#000"/>
+        <rect width="360" height="800" fill="url(#glowA)"/>
+        <rect width="360" height="800" fill="url(#glowB)"/>
+        <g transform="translate(0 -95)">
+          <path fill="url(#mtnFar)" d="M0 330 L28 300 L52 312 L84 268 L104 286 L128 256 L150 280 L176 246 L206 284 L232 262 L258 290 L290 238 L318 270 L340 255 L360 268 L360 470 L0 470 Z"/>
+          <path fill="none" stroke="url(#ridge)" stroke-width="1.2" d="M0 330 L28 300 L52 312 L84 268 L104 286 L128 256 L150 280 L176 246 L206 284 L232 262 L258 290 L290 238 L318 270 L340 255 L360 268"/>
+          <path fill="url(#mtnNear)" d="M0 372 L34 340 L62 356 L98 318 L130 352 L160 334 L196 364 L226 336 L262 366 L300 330 L332 356 L360 342 L360 480 L0 480 Z"/>
+          <path fill="none" stroke="#8f7bff" stroke-opacity=".28" stroke-width="1" d="M0 372 L34 340 L62 356 L98 318 L130 352 L160 334 L196 364 L226 336 L262 366 L300 330 L332 356 L360 342"/>
+        </g>
+        <g fill="#000"><rect y="385" width="360" height="415"/></g>
+        <path fill="none" stroke="#8f7bff" stroke-opacity=".16" stroke-width="1.5" d="M-20 560 C 80 510, 170 600, 380 520"/>
+        <path fill="none" stroke="#5f8bff" stroke-opacity=".12" stroke-width="1.5" d="M-20 660 C 90 610, 210 730, 380 640"/>
+        <g fill="#fff"><circle cx="40" cy="60" r=".8" opacity=".5"/><circle cx="120" cy="40" r=".6" opacity=".4"/><circle cx="300" cy="70" r=".9" opacity=".5"/><circle cx="250" cy="30" r=".6" opacity=".35"/><circle cx="200" cy="110" r=".7" opacity=".4"/><circle cx="20" cy="150" r=".6" opacity=".3"/></g>
+      </svg>
+    </div>
+  <div class="lk-inner">
+    <div class="lk-top">
+      <svg class="ic lk-lock" id="lkLock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    </div>
+    <div class="clock-block lk-clock">
+      <div class="date" id="date"></div>
+      <div class="clock" id="clock"></div>
+      <div class="clock-line"></div>
+      <div class="lk-wx" id="wx"></div>
+    </div>
+    <div class="lk-list" id="list"></div>
+    <div class="lk-bottom">
+      <div class="lk-side"></div>
+      <div class="lk-hint" id="hint">
+        <svg class="ic" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
+        <span>Swipe up to unlock</span>
+      </div>
+      <button class="lk-side lk-cam press" id="cam" aria-label="Camera">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+<script src="lock.js"></script>
+</body>
+</html>
